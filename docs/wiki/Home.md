@@ -1,0 +1,23 @@
+# Social Selling Pipeline
+
+> A production pipeline that reads LinkedIn so a growth team does not have to.
+
+Manual triage cost the team one to two hours every day: reading posts,
+deciding which ones deserved a response.
+
+This system does that reading first. A licensed data source pushes posts
+into a warehouse. Three stages filter and score them with LLM calls, and
+the surviving posts get drafted comments. Every draft lands in a Google
+Sheet, and a human gives the final word before anything ships.
+
+The process removes roughly 30 to 56 hours of triage a month, and the
+outreach it feeds has brought the team new clients. The first version
+routed every record through an orchestrator and failed under volume; the
+production design removed it.
+
+## Map
+
+| If you want to | Read |
+|---|---|
+| Why the system exists, and what it refuses to do | [Context](Context) |
+| How it works, and why it is built this way | [Architecture](Architecture) |

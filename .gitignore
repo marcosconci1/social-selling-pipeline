@@ -1,0 +1,6 @@
+# Internal planning/working folders (not part of the package)
+openspec/
+
+# Editor / OS noise
+.DS_Store
+*.swp
