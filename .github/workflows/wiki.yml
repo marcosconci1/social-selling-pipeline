@@ -7,7 +7,7 @@ on:
       - 'docs/wiki/**'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   publish:
@@ -16,9 +16,14 @@ jobs:
       - name: Publish Markdown pages
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.WIKI_TOKEN }}
           GIT_TERMINAL_PROMPT: '0'
         run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Configure the WIKI_TOKEN Actions secret with access to the repository wiki."
+            exit 1
+          fi
+
           gh auth setup-git --hostname github.com
 
           source_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
@@ -30,10 +35,7 @@ jobs:
           wiki_url="${source_url}.wiki.git"
           wiki_dir=$(mktemp -d)
           trap 'rm -rf "$wiki_dir"' EXIT
-          if ! git clone "$wiki_url" "$wiki_dir"; then
-            git -C "$wiki_dir" init --quiet --initial-branch=master
-            git -C "$wiki_dir" remote add origin "$wiki_url"
-          fi
+          git clone "$wiki_url" "$wiki_dir"
 
           cp -- docs/wiki/*.md "$wiki_dir/"
           git -C "$wiki_dir" add -- '*.md'
