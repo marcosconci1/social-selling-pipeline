@@ -11,9 +11,9 @@ the surviving posts get drafted comments. Every draft lands in a Google
 Sheet, and a human gives the final word before anything ships.
 
 The process removes roughly 20 to 40 hours of triage a month, and the
-outreach it feeds has brought the team new clients. The first version
-routed every record through an orchestrator and failed under volume; the
-production design removed it.
+outreach it feeds has brought the team new clients. The first version ran
+the stages in n8n and exhausted memory at the required volume and cadence;
+the production design moved execution into Databricks.
 
 ## Map
 
