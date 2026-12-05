@@ -16,6 +16,38 @@ flowchart LR
     style SHT stroke:#3fb950
 ```
 
+## From n8n to Databricks
+
+I built the first version in n8n. It received posts from a licensed
+aggregation provider, ran Bronze, Silver, and Gold processing steps,
+and wrote the results to Databricks tables. The workflow had to hold
+the incoming batch in memory while it processed it. As post volume grew
+at the cadence we needed, those runs repeatedly ran out of memory.
+
+I moved the processing into a scheduled Python/PySpark notebook. The
+provider now lands records directly in Bronze. The notebook reads
+bounded batches from Delta tables, deduplicates within a fixed window,
+and records progress so a rerun can pick up unfinished work. The move
+changed where the data was processed, not where the team did its review:
+Google Sheets remains the interface for human approval, not the place
+the processing pipeline keeps its state.
+
+```mermaid
+flowchart TB
+    subgraph Before["Before: n8n processing"]
+        SRC1["Licensed post feed"] --> BATCH["n8n holds the batch in memory"]
+        BATCH --> LAYERS["Bronze / Silver / Gold steps"]
+        LAYERS --> OUT1["Databricks tables"]
+        BATCH -.-> LIMIT["Runs could exhaust memory"]
+    end
+    subgraph After["After: scheduled Databricks processing"]
+        SRC2["Licensed post feed"] --> BRZ["Bronze Delta table"]
+        BRZ --> NOTE["Python/PySpark notebook processes a bounded batch"]
+        NOTE --> OUT2["Silver and Gold Delta tables"]
+        OUT2 --> REVIEW["Google Sheets: human review"]
+    end
+```
+
 ## The pipeline
 
 | Stage | Job |
