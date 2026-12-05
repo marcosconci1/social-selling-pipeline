@@ -17,7 +17,7 @@ flowchart LR
 The team's outreach runs on comments. A well-chosen comment on the right
 post opens a conversation that can become a deal months later. But the
 posts that mattered hid among thousands that did not, and reading them
-all cost one to two hours a day.
+all cost one to two hours every working day.
 
 The system reads for them. One scheduled run per business day turns raw
 posts into reviewed, ready-to-post comments. A licensed aggregation
@@ -25,8 +25,8 @@ source pushes records straight into the warehouse. The pipeline cleans,
 enriches, and classifies each post, drafts the comment, and delivers it
 to a Google Sheet where a human gives the final word.
 
-The process saves the team roughly 30 to 56 hours of manual triage a
-month, and the outreach it drives has brought the team new clients.
+The process saves the team roughly 20 to 40 hours of manual triage a month,
+and the outreach it drives has brought the team new clients.
 
 The wiki carries the full case study: [Context](docs/wiki/Context.md),
 the situation the team worked in, and
